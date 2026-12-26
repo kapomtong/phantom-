@@ -23,8 +23,8 @@ try {
   console.error('[BLACKVEIL] Could not read .env:', e.message);
 }
 
-// Start active UDP game tunnel
-gameTunnel.start();
+// Vercel functions do not support a persistent UDP listener.
+if (!process.env.VERCEL) gameTunnel.start();
 
 // Initialize interceptor with saved features
 interceptor.setFeatures(db.get().global_features);
@@ -34,7 +34,9 @@ const APP_VERSION = '1.9.1';
 const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const loginAttempts = new Map();
 const requestBuckets = new Map();
-const ADMIN_PASSWORD_FILE = path.join(__dirname, 'data', 'admin.password');
+const ADMIN_PASSWORD_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'blackveil-admin.password')
+  : path.join(__dirname, 'data', 'admin.password');
 let ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 if (!ADMIN_PASSWORD) {
   try { ADMIN_PASSWORD = fs.readFileSync(ADMIN_PASSWORD_FILE, 'utf8').trim(); }
@@ -703,10 +705,14 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`\n==============================================`);
-  console.log(`🚀 BLACKVEIL NullDash Core System running on:`);
-  console.log(`👉 Client Portal: http://localhost:${PORT}/`);
-  console.log(`👉 Admin Panel:   http://localhost:${PORT}/admin`);
-  console.log(`==============================================\n`);
-});
+if (process.env.VERCEL) {
+  module.exports = server;
+} else {
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`\n==============================================`);
+    console.log(`🚀 BLACKVEIL NullDash Core System running on:`);
+    console.log(`👉 Client Portal: http://localhost:${PORT}/`);
+    console.log(`👉 Admin Panel:   http://localhost:${PORT}/admin`);
+    console.log(`==============================================\n`);
+  });
+}

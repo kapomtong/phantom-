@@ -5,7 +5,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
-const DB_FILE = process.env.SQLITE_PATH || path.join(__dirname, 'licenses.sqlite');
+// Vercel's deployed filesystem is read-only; only /tmp is writable there.
+const DB_FILE = process.env.SQLITE_PATH || (process.env.VERCEL
+  ? path.join('/tmp', 'blackveil-licenses.sqlite')
+  : path.join(__dirname, 'licenses.sqlite'));
 const LEGACY_FILE = path.join(__dirname, 'database.json');
 fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
 const sql = new DatabaseSync(DB_FILE);
