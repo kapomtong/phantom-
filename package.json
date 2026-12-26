@@ -1,0 +1,17 @@
+{
+  "name": "BLACKVEIL-nulldash-client",
+  "version": "1.9.2",
+  "description": "BLACKVEIL license manager with SQLite, admin authentication, device limits and audit logs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "BLACKVEIL",
+    "nulldash",
+    "client"
+  ],
+  "author": "NullDash",
+  "license": "ISC"
+}
