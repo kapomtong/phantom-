@@ -2,9 +2,9 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const db = require('./data/db');
-const interceptor = require('./src/engine/packet_interceptor');
-const gameTunnel = require('./src/engine/game_tunnel');
+const db = require('./data/db.js');
+const interceptor = require('./src/engine/packet_interceptor.js');
+const gameTunnel = require('./src/engine/game_tunnel.js');
 
 // Load a local .env file without requiring an extra dependency. Existing process
 // environment variables take precedence. Keep .env out of public/static folders.
